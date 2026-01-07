@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的订单 - 零售小程序商城</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles/custom.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#EF4444',
+                        'primary-light': '#FEE2E2',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <!-- iPhone 15 外壳 -->
+        <div class="bg-black rounded-[40px] p-3 shadow-2xl relative">
+            <!-- iPhone 状态栏区域 -->
+            <div class="bg-white rounded-[32px] overflow-hidden relative">
+                <!-- 状态栏 -->
+                <div class="bg-white text-black px-6 py-2 flex justify-between items-center text-xs">
+                    <span class="font-medium">9:41</span>
+                    <div class="flex items-center gap-1">
+                        <i class="fas fa-signal"></i>
+                        <i class="fas fa-wifi"></i>
+                        <i class="fas fa-battery-three-quarters"></i>
+                    </div>
+                </div>
+                
+                <!-- 应用容器 -->
+                <div class="h-[700px] relative">
+                    <div class="page-content h-full overflow-y-auto pb-20">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm px-4 py-3 flex items-center">
+        <button class="mr-3">
+            <i class="fas fa-chevron-left text-gray-600"></i>
+        </button>
+        <h1 class="text-lg font-medium flex-1 text-center">我的订单</h1>
+        <button class="ml-3">
+            <i class="fas fa-search text-gray-600"></i>
+        </button>
+    </header>
+
+    <!-- 订单状态标签 -->
+    <div class="bg-white px-4 py-3 flex items-center justify-between border-b border-gray-100">
+        <div class="flex gap-6 overflow-x-auto">
+            <a href="#" class="text-sm font-medium text-primary border-b-2 border-primary pb-1 whitespace-nowrap">全部</a>
+            <a href="#" class="text-sm text-gray-600 whitespace-nowrap">待付款</a>
+            <a href="#" class="text-sm text-gray-600 whitespace-nowrap">待发货</a>
+            <a href="#" class="text-sm text-gray-600 whitespace-nowrap">待收货</a>
+            <a href="#" class="text-sm text-gray-600 whitespace-nowrap">待评价</a>
+            <a href="#" class="text-sm text-gray-600 whitespace-nowrap">退换货</a>
+        </div>
+    </div>
+
+    <!-- 主要内容区域 -->
+    <main class="flex-1 overflow-y-auto pb-16">
+        <!-- 订单列表 -->
+        <div class="p-4 space-y-4">
+            <!-- 订单项 - 待付款 -->
+            <div class="bg-white rounded-lg overflow-hidden">
+                <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i class="fas fa-store text-gray-500 mr-2"></i>
+                        <span class="text-sm">新鲜水果专营店</span>
+                    </div>
+                    <span class="text-sm text-orange-500">待付款</span>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-start mb-3">
+                        <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=80&h=80&fit=crop" alt="红富士苹果" class="w-16 h-16 rounded-lg object-cover mr-3">
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium mb-1">红富士苹果 新鲜水果 5斤装</h3>
+                            <p class="text-xs text-gray-500 mb-2">规格: 5斤装 | 精装</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary font-bold">¥39.9</span>
+                                <span class="text-sm text-gray-600">x2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-start mb-3">
+                        <img src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?w=80&h=80&fit=crop" alt="新鲜香蕉" class="w-16 h-16 rounded-lg object-cover mr-3">
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium mb-1">进口香蕉 新鲜水果 3斤装</h3>
+                            <p class="text-xs text-gray-500 mb-2">规格: 3斤装 | 简装</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary font-bold">¥19.9</span>
+                                <span class="text-sm text-gray-600">x1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                        <div class="text-sm text-gray-600">
+                            共3件商品 合计: <span class="text-primary font-bold">¥99.7</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 mt-3">
+                        <button class="px-4 py-1.5 border border-gray-300 rounded-full text-sm text-gray-600">取消订单</button>
+                        <button class="px-4 py-1.5 bg-primary text-white rounded-full text-sm">立即付款</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 订单项 - 待发货 -->
+            <div class="bg-white rounded-lg overflow-hidden">
+                <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i class="fas fa-store text-gray-500 mr-2"></i>
+                        <span class="text-sm">新鲜水果专营店</span>
+                    </div>
+                    <span class="text-sm text-blue-500">待发货</span>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-start mb-3">
+                        <img src="https://images.unsplash.com/photo-1581375321224-79da6fd32f6e?w=80&h=80&fit=crop" alt="新鲜猕猴桃" class="w-16 h-16 rounded-lg object-cover mr-3">
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium mb-1">陕西猕猴桃 新鲜水果 3斤装</h3>
+                            <p class="text-xs text-gray-500 mb-2">规格: 3斤装 | 精装</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary font-bold">¥29.9</span>
+                                <span class="text-sm text-gray-600">x1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                        <div class="text-sm text-gray-600">
+                            共1件商品 合计: <span class="text-primary font-bold">¥29.9</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 mt-3">
+                        <button class="px-4 py-1.5 border border-gray-300 rounded-full text-sm text-gray-600">查看详情</button>
+                        <button class="px-4 py-1.5 bg-primary text-white rounded-full text-sm">提醒发货</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 订单项 - 待收货 -->
+            <div class="bg-white rounded-lg overflow-hidden">
+                <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i class="fas fa-store text-gray-500 mr-2"></i>
+                        <span class="text-sm">新鲜水果专营店</span>
+                    </div>
+                    <span class="text-sm text-green-500">待收货</span>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-start mb-3">
+                        <img src="https://images.unsplash.com/photo-1600704754132-d47e27b4b9f2?w=80&h=80&fit=crop" alt="新鲜芒果" class="w-16 h-16 rounded-lg object-cover mr-3">
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium mb-1">海南贵妃芒 新鲜水果 5斤装</h3>
+                            <p class="text-xs text-gray-500 mb-2">规格: 5斤装 | 精装</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary font-bold">¥45.9</span>
+                                <span class="text-sm text-gray-600">x1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                        <div class="text-sm text-gray-600">
+                            共1件商品 合计: <span class="text-primary font-bold">¥45.9</span>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-3 mb-3">
+                        <div class="flex items-center text-sm text-gray-600 mb-1">
+                            <i class="fas fa-truck mr-2"></i>
+                            <span>物流信息: 顺丰速运</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span>运单号: SF1234567890123</span>
+                            <button class="ml-auto text-primary">复制</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 mt-3">
+                        <button class="px-4 py-1.5 border border-gray-300 rounded-full text-sm text-gray-600">查看物流</button>
+                        <button class="px-4 py-1.5 bg-primary text-white rounded-full text-sm">确认收货</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 订单项 - 待评价 -->
+            <div class="bg-white rounded-lg overflow-hidden">
+                <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i class="fas fa-store text-gray-500 mr-2"></i>
+                        <span class="text-sm">新鲜水果专营店</span>
+                    </div>
+                    <span class="text-sm text-purple-500">待评价</span>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-start mb-3">
+                        <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=80&h=80&fit=crop" alt="新鲜蓝莓" class="w-16 h-16 rounded-lg object-cover mr-3">
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium mb-1">进口蓝莓 新鲜水果 2盒装</h3>
+                            <p class="text-xs text-gray-500 mb-2">规格: 2盒装 | 精装</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary font-bold">¥58.8</span>
+                                <span class="text-sm text-gray-600">x1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                        <div class="text-sm text-gray-600">
+                            共1件商品 合计: <span class="text-primary font-bold">¥58.8</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 mt-3">
+                        <button class="px-4 py-1.5 border border-gray-300 rounded-full text-sm text-gray-600">查看详情</button>
+                        <button class="px-4 py-1.5 bg-primary text-white rounded-full text-sm">评价订单</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 订单项 - 已完成 -->
+            <div class="bg-white rounded-lg overflow-hidden">
+                <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i class="fas fa-store text-gray-500 mr-2"></i>
+                        <span class="text-sm">新鲜水果专营店</span>
+                    </div>
+                    <span class="text-sm text-gray-500">已完成</span>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-start mb-3">
+                        <img src="https://images.unsplash.com/photo-1514756331096-242fdeb70d4a?w=80&h=80&fit=crop" alt="新鲜樱桃" class="w-16 h-16 rounded-lg object-cover mr-3">
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium mb-1">大连樱桃 新鲜水果 2斤装</h3>
+                            <p class="text-xs text-gray-500 mb-2">规格: 2斤装 | 精装</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary font-bold">¥68.9</span>
+                                <span class="text-sm text-gray-600">x1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                        <div class="text-sm text-gray-600">
+                            共1件商品 合计: <span class="text-primary font-bold">¥68.9</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 mt-3">
+                        <button class="px-4 py-1.5 border border-gray-300 rounded-full text-sm text-gray-600">查看详情</button>
+                        <button class="px-4 py-1.5 border border-gray-300 rounded-full text-sm text-gray-600">再次购买</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200">
+        <div class="grid grid-cols-4 h-16">
+            <a href="#" class="flex flex-col items-center justify-center text-gray-500">
+                <i class="fas fa-home text-xl mb-1"></i>
+                <span class="text-xs">首页</span>
+            </a>
+            <a href="#" class="flex flex-col items-center justify-center text-gray-500">
+                <i class="fas fa-th-large text-xl mb-1"></i>
+                <span class="text-xs">分类</span>
+            </a>
+            <a href="#" class="flex flex-col items-center justify-center text-gray-500 relative">
+                <i class="fas fa-shopping-cart text-xl mb-1"></i>
+                <span class="text-xs">购物车</span>
+                <span class="absolute top-1 right-4 bg-primary text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">5</span>
+            </a>
+            <a href="#" class="flex flex-col items-center justify-center text-gray-500">
+                <i class="fas fa-user text-xl mb-1"></i>
+                <span class="text-xs">我的</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 订单状态标签切换
+            const statusTabs = document.querySelectorAll('.bg-white.px-4.py-3.flex a');
+            
+            statusTabs.forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 移除所有标签的激活状态
+                    statusTabs.forEach(t => {
+                        t.classList.remove('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+                        t.classList.add('text-gray-600');
+                    });
+                    
+                    // 添加当前标签的激活状态
+                    this.classList.remove('text-gray-600');
+                    this.classList.add('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+                    
+                    // 这里可以添加加载对应状态订单的逻辑
+                    console.log('切换到:', this.textContent);
+                });
+            });
+            
+            // 复制运单号功能
+            const copyButtons = document.querySelectorAll('button:contains("复制")');
+            copyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const trackingNumber = this.previousElementSibling.textContent.replace('运单号: ', '');
+                    
+                    // 创建临时输入框
+                    const tempInput = document.createElement('input');
+                    tempInput.value = trackingNumber;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                    
+                    // 显示复制成功提示
+                    this.textContent = '已复制';
+                    setTimeout(() => {
+                        this.textContent = '复制';
+                    }, 2000);
+                });
+            });
+        });
+    </script>
+                    </div> <!-- page-content 结束 -->
+                </div> <!-- 应用容器结束 -->
+            </div> <!-- iPhone 状态栏区域结束 -->
+        </div> <!-- iPhone 15 外壳结束 -->
+    </div> <!-- 外层容器结束 -->
+    <script src="js/order.js"></script>
+</body>
+</html>

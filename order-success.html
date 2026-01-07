@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单提交成功 - 零售小程序商城</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles/custom.css?v=2023122903">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#EF4444',
+                        'primary-light': '#FEE2E2',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <!-- iPhone 15 外壳 -->
+        <div class="bg-black rounded-[40px] p-3 shadow-2xl relative">
+            <!-- iPhone 状态栏区域 -->
+            <div class="bg-white rounded-[32px] overflow-hidden relative">
+                <!-- 状态栏 -->
+                <div class="bg-white text-black px-6 py-2 flex justify-between items-center text-xs">
+                    <span class="font-medium">9:41</span>
+                    <div class="flex items-center gap-1">
+                        <i class="fas fa-signal"></i>
+                        <i class="fas fa-wifi"></i>
+                        <i class="fas fa-battery-three-quarters"></i>
+                    </div>
+                </div>
+                
+                <!-- 应用容器 -->
+                <div class="h-[700px] relative">
+                    <!-- 订单成功页面内容 -->
+                    <div class="h-full bg-gray-50 flex flex-col">
+                        <!-- 顶部导航栏 -->
+                        <header class="bg-white shadow-sm px-4 py-3 flex items-center">
+                            <button onclick="navigateToPage('cart.html')" class="mr-3">
+                                <i class="fas fa-arrow-left text-gray-600"></i>
+                            </button>
+                            <h1 class="text-lg font-medium">订单提交成功</h1>
+                        </header>
+
+                        <!-- 主要内容区域 -->
+                        <main class="flex-1 overflow-y-auto pb-32">
+                            <!-- 成功状态图标 - 微信小程序卡片风格 -->
+                            <section class="bg-white mx-2 mt-3 rounded-lg shadow-sm">
+                                <div class="p-4 py-6 flex flex-col items-center">
+                                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                                        <i class="fas fa-check text-green-500 text-3xl"></i>
+                                    </div>
+                                    <h1 class="text-xl font-bold mb-2">订单提交成功</h1>
+                                    <p class="text-gray-600 text-center">您的订单已成功提交，我们将尽快为您发货</p>
+                                </div>
+                            </section>
+
+                            <!-- 订单信息 - 微信小程序卡片风格 -->
+                            <section class="bg-white mx-2 mt-3 rounded-lg shadow-sm">
+                                <div class="p-4">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-gray-600">订单编号</span>
+                                        <span class="font-medium" id="order-number">2023122856789</span>
+                                    </div>
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-gray-600">下单时间</span>
+                                        <span class="font-medium" id="order-time">2023-12-28 14:30:25</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-600">支付方式</span>
+                                        <span class="font-medium" id="payment-method">支付宝</span>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- 收货信息 - 微信小程序卡片风格 -->
+                            <section class="bg-white mx-2 mt-3 rounded-lg shadow-sm">
+                                <div class="p-4">
+                                    <h3 class="font-medium mb-3">收货信息</h3>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-map-marker-alt text-primary mr-3 mt-1"></i>
+                                        <div>
+                                            <div class="flex items-center mb-1">
+                                                <span class="font-medium">张三</span>
+                                                <span class="ml-2 text-gray-600">138****8888</span>
+                                            </div>
+                                            <p class="text-sm text-gray-600">北京市朝阳区建国路88号SOHO现代城A座2801</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 返回按钮 -->
+                                    <div class="mt-4 pt-4 border-t border-gray-100">
+                                        <button onclick="window.location.href='index.html'" class="w-full py-2 bg-[#FC9700] text-white rounded-[10px] font-medium text-center border-2 border-orange-600" style="font-family: Roboto, sans-serif;">
+                                            返回
+                                        </button>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- 商品信息 - 微信小程序卡片风格 -->
+                            <section class="bg-white mx-2 mt-3 rounded-lg shadow-sm">
+                                <div class="px-4 py-3

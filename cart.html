@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 零售小程序商城</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles/custom.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#EF4444',
+                        'primary-light': '#FEE2E2',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 h-screen flex flex-col items-center justify-center">
+    <!-- 手机框容器 -->
+    <div class="w-[360px] h-[700px] bg-white rounded-[32px] overflow-hidden shadow-xl relative">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm px-4 py-3 flex items-center">
+        <button class="mr-3">
+            <i class="fas fa-chevron-left text-gray-600"></i>
+        </button>
+        <h1 class="text-lg font-medium flex-1 text-center">购物车</h1>
+        <button id="edit-btn" class="text-primary">编辑</button>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="flex-1 overflow-y-auto pb-24" id="cart-main">
+        <!-- 下拉刷新提示 -->
+        <div id="pull-refresh" class="hidden flex items-center justify-center py-3 text-gray-500">
+            <i class="fas fa-spinner fa-spin mr-2"></i>
+            <span>正在刷新...</span>
+        </div>
+        
+        <!-- 购物车为空提示 -->
+        <div id="empty-cart" class="hidden flex flex-col items-center justify-center h-64">
+            <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-4"></i>
+            <p class="text-gray-500">购物车还是空的</p>
+            <button class="mt-4 px-6 py-2 bg-primary text-white rounded-full">去逛逛</button>
+        </div>
+
+        <!-- 购物车商品列表 -->
+        <div id="cart-list" class="bg-white mt-2">
+            <!-- 全选 -->
+            <div class="flex items-center px-4 py-3 border-b border-gray-100">
+                <label class="flex items-center">
+                    <input type="checkbox" id="select-all" class="mr-2 w-4 h-4 text-primary">
+                    <span>全选</span>
+                </label>
+                <span class="ml-auto text-sm text-gray-500">共5件商品</span>
+            </div>
+
+            <!-- 商品项 -->
+            <div class="cart-item px-4 py-3 border-b border-gray-100">
+                <div class="flex items-start">
+                    <input type="checkbox" class="mt-6 mr-3 w-4 h-4 text-primary" checked>
+                    <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=100&h=100&fit=crop" alt="红富士苹果" class="w-20 h-20 rounded-lg object-cover mr-3">
+                    <div class="flex-1">
+                        <h3 class="text-sm font-medium mb-1">红富士苹果 新鲜水果</h3>
+                        <p class="text-xs text-gray-500 mb-2">规格: 5斤装</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary font-bold">¥39.9</span>
+                            <div class="flex items-center border border-gray-200 rounded">
+                                <button class="quantity-btn px-2 py-1 text-gray-600" data-action="decrease">-</button>
+                                <span class="px-3 py-1 border-l border-r border-gray-200">2</span>
+                                <button class="quantity-btn px-2 py-1 text-gray-600" data-action="increase">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-item px-4 py-3 border-b border-gray-100">
+                <div class="flex items-start">
+                    <input type="checkbox" class="mt-6 mr-3 w-4 h-4 text-primary" checked>
+                    <img src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?w=100&h=100&fit=crop" alt="新鲜香蕉" class="w-20 h-20 rounded-lg object-cover mr-3">
+                    <div class="flex-1">
+                        <h3 class="text-sm font-medium mb-1">进口香蕉 新鲜水果</h3>
+                        <p class="text-xs text-gray-500 mb-2">规格: 3斤装</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary font-bold">¥19.9</span>
+                            <div class="flex items-center border border-gray-200 rounded">
+                                <button class="quantity-btn px-2 py-1 text-gray-600" data-action="decrease">-</button>
+                                <span class="px-3 py-1 border-l border-r border-gray-200">1</span>
+                                <button class="quantity-btn px-2 py-1 text-gray-600" data-action="increase">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-item px-4 py-3 border-b border-gray-100">
+                <div class="flex items-start">
+                    <input type="checkbox" class="mt-6 mr-3 w-4 h-4 text-primary">
+                    <img src="https://images.unsplash.com/photo-1585059895524-72359e06133a?w=100&h=100&fit=crop" alt="新鲜橙子" class="w-20 h-20 rounded-lg object-cover mr-3">
+                    <div class="flex-1">
+                        <h3 class="text-sm font-medium mb-1">赣南脐橙 新鲜水果</h3>
+                        <p class="text-xs text-gray-500 mb-2">规格: 5斤装</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary font-bold">¥29.9</span>
+                            <div class="flex items-center border border-gray-200 rounded">
+                                <button class="quantity-btn px-2 py-1 text-gray-600" data-action="decrease">-</button>
+                                <span class="px-3 py-1 border-l border-r border-gray-200">1</span>
+                                <button class="quantity-btn px-2 py-1 text-gray-600" data-action="increase">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-item px-4 py-3 border-b border-gray-100">
+                <div class="flex items-start">
+                    <input type="checkbox" class="mt-6 mr-3 w-4 h-4 text-primary" checked>
+                    <img src="https://images.unsplash.com/photo-1506808547685-e2ba962ded60?w=100&h=100&fit=crop" alt="新鲜葡萄" class="w-20 h-20 rounded-lg object-cover mr-3">
+                    <div class="flex-1">
+                        <h3 class="text-sm font-medium mb-1">新疆葡萄 新鲜水果</h3>
+                        <p class="text-xs text-gray-500 mb-2">规格: 2斤装</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary font-bold">¥35.8</span>
+                            <div class="flex items-center border border-gray-200 rounded">
+                                <button class="quantity-btn px-2 py-1 text-gray-600" data-action="decrease">-</button>
+                                <span class="px-3 py-1 border-l border-r border-gray-200">2</span>
+                                <button class="quantity-btn px-2 py-1 text-gray-600" data-action="increase">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-item px-4 py-3">
+                <div class="flex items-start">
+                    <input type="checkbox" class="mt-6 mr-3 w-4 h-4 text-primary">
+                    <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=100&h=100&fit=crop" alt="新鲜草莓" class="w-20 h-20 rounded-lg object-cover mr-3">
+                    <div class="flex-1">
+                        <h3 class="text-sm font-medium mb-1">丹东草莓 新鲜水果</h3>
+                        <p class="text-xs text-gray-500 mb-2">规格: 1斤装</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary font-bold">¥45.9</span>
+                            <div class="flex items-center border border-gray-200 rounded">
+                                <button class="quantity-btn px-2 py-1 text-gray-600" data-action="decrease">-</button>
+                                <span class="px-3 py-1 border-l border-r border-gray-200">1</span>
+                                <button class="quantity-btn px-2 py-1 text-gray-600" data-action="increase">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 推荐商品 -->
+        <section class="mt-4 bg-white p-4">
+            <h3 class="text-base font-medium mb-3">猜你喜欢</h3>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1600704754132-d47e27b4b9f2?w=150&h=150&fit=crop" alt="新鲜芒果" class="w-full h-28 object-cover">
+                    <div class="p-2">
+                        <p class="text-xs truncate">海南贵妃芒</p>
+                        <p class="text-primary font-bold text-sm mt-1">¥25.9/斤</p>
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1581375321224-79da6fd32f6e?w=150&h=150&fit=crop" alt="新鲜猕猴桃" class="w-full h-28 object-cover">
+                    <div class="p-2">
+                        <p class="text-xs truncate">陕西猕猴桃</p>
+                        <p class="text-primary font-bold text-sm mt-1">¥19.9/斤</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 上拉加载更多提示 -->
+        <div id="load-more" class="hidden flex items-center justify-center py-3 text-gray-500">
+            <i class="fas fa-spinner fa-spin mr-2"></i>
+            <span>正在加载更多...</span>
+        </div>
+        
+        <!-- 没有更多内容提示 -->
+        <div id="no-more" class="hidden flex items-center justify-center py-3 text-gray-400">
+            <span>没有更多商品了</span>
+        </div>
+    </main>
+
+    <!-- 底部结算栏 -->
+    <div class="absolute bottom-16 left-0 right-0 bg-white border-t border-gray-200 px-4 py-3 z-10">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <input type="checkbox" id="select-all-bottom" class="mr-2 w-4 h-4 text-primary">
+                <span class="text-sm">全选</span>
+            </div>
+            <div class="flex items-center">
+                <div class="mr-4 text-right">
+                    <p class="text-xs text-gray-500">合计: <span class="text-primary font-bold text-base">¥171.4</span></p>
+                    <p class="text-xs text-gray-400">已优惠¥0.00</p>
+                </div>
+                <button id="checkout-btn" class="px-6 py-2 bg-[#FC9700] text-white rounded-[10px] text-sm border-2 border-orange-600" style="font-family: Roboto, sans-serif;">
+                    去结算(3)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <nav class="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 safe-area-inset-bottom">
+        <div class="grid grid-cols-4 h-20 pb-safe-area-inset-bottom">
+            <a href="#" class="flex flex-col items-center justify-center text-gray-500 bottom-nav-item h-full" data-page="home">
+                <i class="fas fa-home text-xl mb-1"></i>
+                <span class="text-xs">首页</span>
+            </a>
+            <a href="#" class="flex flex-col items-center justify-center text-gray-500 bottom-nav-item h-full" data-page="category">
+                <i class="fas fa-th-large text-xl mb-1"></i>
+                <span class="text-xs">分类</span>
+            </a>
+            <a href="#" class="flex flex-col items-center justify-center text-primary relative bottom-nav-item h-full" data-page="cart">
+                <i class="fas fa-shopping-cart text-xl mb-1"></i>
+                <span class="text-xs">购物车</span>
+                <span class="absolute top-1 right-4 bg-primary text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">5</span>
+            </a>
+            <a href="#" class="flex flex-col items-center justify-center text-gray-500 bottom-nav-item h-full" data-page="me">
+                <i class="fas fa-user text-xl mb-1"></i>
+                <span class="text-xs">我的</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 全选功能
+            const selectAll = document.getElementById('select-all');
+            const selectAllBottom = document.getElementById('select-all-bottom');
+            const checkboxes = document.querySelectorAll('.cart-item input[type="checkbox"]');
+            
+            // 全选/取消全选
+            function updateSelectAll() {
+                const checkedCount = document.querySelectorAll('.cart-item input[type="checkbox"]:checked').length;
+                const allChecked = checkedCount === checkboxes.length;
+                
+                selectAll.checked = allChecked;
+                selectAllBottom.checked = allChecked;
+                
+                // 更新结算按钮
+                const checkoutBtn = document.getElementById('checkout-btn');
+                checkoutBtn.textContent = `去结算(${checkedCount})`;
+                
+                // 更新总价
+                updateTotalPrice();
+            }
+            
+            // 全选按钮点击事件
+            selectAll.addEventListener('change', function() {
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                });
+                selectAllBottom.checked = this.checked;
+                updateSelectAll();
+            });
+            
+            // 底部全选按钮点击事件
+            selectAllBottom.addEventListener('change', function() {
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                });
+                selectAll.checked = this.checked;
+                updateSelectAll();
+            });
+            
+            // 商品项选择事件
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateSelectAll);
+            });
+            
+            // 数量增减按钮
+            const quantityBtns = document.querySelectorAll('.quantity-btn');
+            quantityBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const action = this.getAttribute('data-action');
+                    const quantitySpan = this.parentElement.querySelector('span');
+                    let quantity = parseInt(quantitySpan.textContent);
+                    
+                    if (action === 'increase') {
+                        quantity++;
+                    } else if (action === 'decrease' && quantity > 1) {
+                        quantity--;
+                    }
+                    
+                    quantitySpan.textContent = quantity;
+                    updateTotalPrice();
+                });
+            });
+            
+            // 更新总价
+            function updateTotalPrice() {
+                let totalPrice = 0;
+                const cartItems = document.querySelectorAll('.cart-item');
+                
+                cartItems.forEach(item => {
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+                    if (checkbox && checkbox.checked) {
+                        const priceText = item.querySelector('.text-primary.font-bold').textContent;
+                        const price = parseFloat(priceText.replace('¥', ''));
+                        const quantity = parseInt(item.querySelector('.quantity-btn').parentElement.querySelector('span').textContent);
+                        totalPrice += price * quantity;
+                    }
+                });
+                
+                document.querySelector('.text-primary.font-bold.text-base').textContent = `¥${totalPrice.toFixed(1)}`;
+            }
+            
+            // 编辑按钮
+            const editBtn = document.getElementById('edit-btn');
+            let isEditMode = false;
+            
+            editBtn.addEventListener('click', function() {
+                isEditMode = !isEditMode;
+                this.textContent = isEditMode ? '完成' : '编辑';
+                
+                // 在编辑模式下显示删除按钮
+                const cartItems = document.querySelectorAll('.cart-item');
+                cartItems.forEach(item => {
+                    if (isEditMode) {
+                        const deleteBtn = document.createElement('button');
+                        deleteBtn.className = 'ml-2 text-red-500';
+                        deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+                        deleteBtn.addEventListener('click', function() {
+                            item.remove();
+                            updateSelectAll();
+                        });
+                        item.querySelector('.flex.items-start').appendChild(deleteBtn);
+                    } else {
+                        const deleteBtn = item.querySelector('.fa-trash-alt')?.parentElement;
+                        if (deleteBtn) {
+                            deleteBtn.remove();
+                        }
+                    }
+                });
+            });
+            
+            // 初始化
+            updateSelectAll();
+            
+            // 结算按钮点击事件
+            const checkoutBtn = document.getElementById('checkout-btn');
+            checkoutBtn.addEventListener('click', function() {
+                // 获取选中的商品
+                const selectedItems = [];
+                const cartItems = document.querySelectorAll('.cart-item');
+                
+                cartItems.forEach(item => {
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+                    if (checkbox && checkbox.checked) {
+                        const name = item.querySelector('h3').textContent;
+                        const priceText = item.querySelector('.text-primary.font-bold').textContent;
+                        const price = parseFloat(priceText.replace('¥', ''));
+                        const quantity = parseInt(item.querySelector('.quantity-btn').parentElement.querySelector('span').textContent);
+                        const imgSrc = item.querySelector('img').src;
+                        
+                        selectedItems.push({
+                            id: Date.now() + Math.random(), // 生成唯一ID
+                            name: name,
+                            price: price,
+                            quantity: quantity,
+                            selected: true,
+                            image: imgSrc
+                        });
+                    }
+                });
+                
+                if (selectedItems.length === 0) {
+                    alert('请选择要结算的商品');
+                    return;
+                }
+                
+                // 保存选中的商品到localStorage
+                localStorage.setItem('checkoutItems', JSON.stringify(selectedItems));
+                
+                // 跳转到结算页面
+            window.location.href = 'checkout.html';
+            });
+            
+            // 下拉刷新和上拉加载更多功能
+            const cartMain = document.getElementById('cart-main');
+            const pullRefresh = document.getElementById('pull-refresh');
+            const loadMore = document.getElementById('load-more');
+            const noMore = document.getElementById('no-more');
+            
+            let startY = 0;
+            let isPulling = false;
+            let isLoadingMore = false;
+            let hasMoreData = true; // 是否还有更多数据
+            
+            // 触摸开始
+            cartMain.addEventListener('touchstart', function(e) {
+                if (cartMain.scrollTop === 0) {
+                    startY = e.touches[0].clientY;
+                    isPulling = true;
+                }
+                
+                // 检查是否接近底部
+                const scrollHeight = cartMain.scrollHeight;
+                const scrollTop = cartMain.scrollTop;
+                const clientHeight = cartMain.clientHeight;
+                
+                if (scrollHeight - scrollTop - clientHeight < 100 && hasMoreData && !isLoadingMore) {
+                    isLoadingMore = true;
+                    loadMore.classList.remove('hidden');
+                    // 模拟加载更多数据
+                    setTimeout(() => {
+                        loadMore.classList.add('hidden');
+                        // 这里可以添加加载更多商品的逻辑
+                        // 模拟没有更多数据
+                        hasMoreData = false;
+                        noMore.classList.remove('hidden');
+                        isLoadingMore = false;
+                    }, 1500);
+                }
+            });
+            
+            // 触摸移动
+            cartMain.addEventListener('touchmove', function(e) {
+                if (!isPulling) return;
+                
+                const currentY = e.touches[0].clientY;
+                const diff = currentY - startY;
+                
+                if (diff > 0 && diff < 100) {
+                    pullRefresh.style.height = `${diff}px`;
+                    pullRefresh.classList.remove('hidden');
+                }
+            });
+            
+            // 触摸结束
+            cartMain.addEventListener('touchend', function() {
+                if (!isPulling) return;
+                
+                isPulling = false;
+                const height = pullRefresh.offsetHeight;
+                
+                if (height > 50) {
+                    // 触发刷新
+                    pullRefresh.style.height = '50px';
+                    
+                    // 模拟刷新数据
+                    setTimeout(() => {
+                        pullRefresh.style.height = '0';
+                        setTimeout(() => {
+                            pullRefresh.classList.add('hidden');
+                        }, 300);
+                        
+                        // 重置加载更多状态
+                        hasMoreData = true;
+                        noMore.classList.add('hidden');
+                    }, 1500);
+                } else {
+                    // 取消刷新
+                    pullRefresh.style.height = '0';
+                    setTimeout(() => {
+                        pullRefresh.classList.add('hidden');
+                    }, 300);
+                }
+            });
+            
+            // 鼠标滚轮事件（用于桌面端测试）
+            cartMain.addEventListener('wheel', function(e) {
+                // 检查是否接近底部
+                const scrollHeight = cartMain.scrollHeight;
+                const scrollTop = cartMain.scrollTop;
+                const clientHeight = cartMain.clientHeight;
+                
+                if (e.deltaY > 0 && scrollHeight - scrollTop - clientHeight < 50 && hasMoreData && !isLoadingMore) {
+                    e.preventDefault();
+                    isLoadingMore = true;
+                    loadMore.classList.remove('hidden');
+                    
+                    // 模拟加载更多数据
+                    setTimeout(() => {
+                        loadMore.classList.add('hidden');
+                        // 这里可以添加加载更多商品的逻辑
+                        // 模拟没有更多数据
+                        hasMoreData = false;
+                        noMore.classList.remove('hidden');
+                        isLoadingMore = false;
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+    <script src="js/cart.js"></script>
+    </div>
+</body>
+</html>

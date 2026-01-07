@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品详情 - 零售小程序商城</title>
+    <script src="https://cdn.tailwindcss.com?v=2.0"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css?v=2.0">
+    <link rel="stylesheet" href="styles/custom.css?v=2.0">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#FC9700',
+                        'primary-light': '#FFF4E6',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <!-- iPhone 15 外壳 -->
+        <div class="bg-black rounded-[40px] p-3 shadow-2xl relative">
+            <!-- iPhone 状态栏区域 -->
+            <div class="bg-white rounded-[32px] overflow-hidden relative">
+                <!-- 状态栏 -->
+                <div class="bg-white text-black px-6 py-2 flex justify-between items-center text-xs">
+                    <span class="font-medium">9:41</span>
+                    <div class="flex items-center gap-1">
+                        <i class="fas fa-signal"></i>
+                        <i class="fas fa-wifi"></i>
+                        <i class="fas fa-battery-three-quarters"></i>
+                    </div>
+                </div>
+                
+                <!-- 应用容器 -->
+                <div class="h-[700px] relative">
+                    <!-- 商品详情内容 -->
+                    <div id="product-detail-page" class="page-content h-full overflow-y-auto">
+                        <!-- 商品图片轮播 -->
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&h=400&fit=crop" alt="新鲜红富士苹果" class="w-full h-[400px] object-cover">
+                            <!-- 顶部操作栏 -->
+                            <div class="absolute top-0 left-0 right-0 flex items-center justify-between px-4 py-3 text-white">
+                                <button onclick="window.location.href='index.html'" class="bg-black/30 rounded-full p-2">
+                                    <i class="fas fa-arrow-left"></i>
+                                </button>
+                                <div class="flex items-center gap-3">
+                                    <button class="bg-black/30 rounded-full p-2">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                    <button class="bg-black/30 rounded-full p-2">
+                                        <i class="fas fa-share-alt"></i>
+                                    </button>
+                                    <button class="bg-black/30 rounded-full p-2">
+                                        <i class="fas fa-ellipsis-h"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- 图片指示器 -->
+                            <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1">
+                                <span class="w-2 h-2 bg-white rounded-full"></span>
+                                <span class="w-2 h-2 bg-white/50 rounded-full"></span>
+                                <span class="w-2 h-2 bg-white/50 rounded-full"></span>
+                                <span class="w-2 h-2 bg-white/50 rounded-full"></span>
+                                <span class="w-2 h-2 bg-white/50 rounded-full"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- 购买提示 -->
+                        <div class="bg-orange-50 border-y border-orange-100 py-2 px-4 text-xs text-orange-700">
+                            <i class="fas fa-check-circle mr-1"></i> 质检认证商品
+                        </div>
+                        
+                        <!-- 商品信息 -->
+                        <div class="bg-white p-4">
+                            <div class="flex justify-between items-baseline mb-2">
+                                <div>
+                                    <span class="text-2xl font-bold text-primary">¥19.9</span>
+                                    <span class="text-sm text-gray-400 line-through ml-2">¥35.8</span>
+                                </div>
+                                <div class="bg-primary-light text-primary text-xs px-2 py-1 rounded">
+                                    限时秒杀
+                                </div>
+                            </div>
+                            
+                            <h1 class="text-lg font-bold mb-1">新鲜红富士苹果 5斤装</h1>
+                            <p class="text-sm text-gray-600 mb-3">清脆可口，果香浓郁，产地直供</p>
+                            
+                            <!-- 商品标签 -->
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">称重退差价</span>
+                                <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">¥6.95/500g</span>
+                                <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">口感清甜</span>
+                                <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">基地直供</span>
+                                <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">冷藏</span>
+                            </div>
+                            
+                            <!-- 商品规格 -->
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">规格</span>
+                                    <span class="text-sm font-medium">5斤装（称重退差）</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">产地</span>
+                                    <span class="text-sm font-medium">山东省烟台市</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">等级</span>
+                                    <span class="text-sm font-medium">特选级</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 商品详情 -->
+                        <div class="bg-white mt-2 p-4">
+                            <h2 class="text-base font-bold mb-3">商品详情</h2>
+                            <div class="space-y-3">
+                                <p class="text-sm text-gray-600">红富士苹果是一种优质的苹果品种，果实大而圆润，色泽红艳，果肉清脆多汁，含糖量高，口感甜美。</p>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=200&h=200&fit=crop" alt="苹果细节1" class="w-full rounded-lg">
+                                    <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=200&h=200&fit=crop" alt="苹果细节2" class="w-full rounded-lg">
+                                </div>
+                                <p class="text-sm text-gray-600">我们的红富士苹果来自山东烟台的优质果园，采用科学种植，不使用农药和化肥，保证果实的天然品质。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 底部购买栏 -->
+                    <div class="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex items-center justify-between px-4 py-3">
+                        <div class="flex items-center gap-4">
+                            <button class="flex flex-col items-center justify-center text-gray-500">
+                                <i class="fas fa-heart text-xl mb-1"></i>
+                                <span class="text-xs">收藏</span>
+                            </button>
+                            <button onclick="window.location.href='cart.html'" class="flex flex-col items-center justify-center text-gray-500">
+                                <i class="fas fa-shopping-cart text-xl mb-1"></i>
+                                <span class="text-xs">购物车</span>
+                            </button>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="bg-primary-light text-primary px-4 py-2 rounded-full font-medium">
+                                加入购物车
+                            </button>
+                            <button onclick="window.location.href='checkout.html'" class="bg-primary text-white px-4 py-2 rounded-full font-medium">
+                                立即购买
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

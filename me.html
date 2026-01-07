@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的 - 零售小程序商城</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles/custom.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#EF4444',
+                        'primary-light': '#FEE2E2',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <!-- iPhone 15 外壳 -->
+        <div class="bg-black rounded-[40px] p-3 shadow-2xl relative">
+            <!-- iPhone 状态栏区域 -->
+            <div class="bg-white rounded-[32px] overflow-hidden relative">
+                <!-- 状态栏 -->
+                <div class="bg-white text-black px-6 py-2 flex justify-between items-center text-xs">
+                    <span class="font-medium">9:41</span>
+                    <div class="flex items-center gap-1">
+                        <i class="fas fa-signal"></i>
+                        <i class="fas fa-wifi"></i>
+                        <i class="fas fa-battery-three-quarters"></i>
+                    </div>
+                </div>
+                
+                <!-- 应用容器 -->
+                <div class="h-[700px] relative">
+                    <div class="page-content h-full overflow-y-auto pb-20">
+    <!-- 顶部区域 -->
+    <header class="bg-white pt-6 pb-4 px-4">
+        <!-- 用户信息 -->
+        <div class="flex items-center mb-4">
+            <div class="w-14 h-14 bg-gray-200 rounded-full overflow-hidden mr-3">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop&crop=face" alt="用户头像" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1">
+                <h2 class="text-lg font-medium text-gray-900 mb-0.5">张三</h2>
+                <div class="flex items-center">
+                    <span class="bg-primary text-white px-2 py-0.5 rounded text-xs font-medium">黄金会员</span>
+                    <span class="ml-2 text-xs text-gray-500">积分: 2580</span>
+                </div>
+            </div>
+            <button class="text-gray-600">
+                <i class="fas fa-cog text-lg"></i>
+            </button>
+        </div>
+
+        <!-- 订单状态 -->
+        <div class="bg-gray-50 rounded-lg p-4">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-gray-900 font-medium text-sm">我的订单</h3>
+                <a href="#" class="text-gray-500 text-xs flex items-center">
+                    全部订单 <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                </a>
+            </div>
+            <div class="grid grid-cols-5 gap-2">
+                <a href="#" class="flex flex-col items-center">
+                    <div class="relative">
+                        <i class="fas fa-wallet text-lg mb-1 text-gray-700"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">2</span>
+                    </div>
+                    <span class="text-xs text-gray-600">待付款</span>
+                </a>
+                <a href="#" class="flex flex-col items-center">
+                    <div class="relative">
+                        <i class="fas fa-box text-lg mb-1 text-gray-700"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">1</span>
+                    </div>
+                    <span class="text-xs text-gray-600">待发货</span>
+                </a>
+                <a href="#" class="flex flex-col items-center">
+                    <div class="relative">
+                        <i class="fas fa-truck text-lg mb-1 text-gray-700"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">3</span>
+                    </div>
+                    <span class="text-xs text-gray-600">待收货</span>
+                </a>
+                <a href="#" class="flex flex-col items-center">
+                    <i class="fas fa-comment-dots text-lg mb-1 text-gray-700"></i>
+                    <span class="text-xs text-gray-600">待评价</span>
+                </a>
+                <a href="#" class="flex flex-col items-center">
+                    <i class="fas fa-sync-alt text-lg mb-1 text-gray-700"></i>
+                    <span class="text-xs text-gray-600">退换货</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="flex-1 overflow-y-auto pb-16">
+        <!-- 常用工具 -->
+        <section class="bg-white mt-2 p-4">
+            <h3 class="text-base font-medium mb-3">常用工具</h3>
+            <div class="grid grid-cols-4 gap-4">
+                <a href="#" class="flex flex-col items-center">
+                    <div class="w-12 h-12 bg-primary-light rounded-full flex items-center justify-center mb-2">
+                        <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                    </div>
+                    <span class="text-xs">收货地址</span>
+                </a>
+                <a href="#" class="flex flex-col items-center">
+                    <div class="w-12 h-12 bg-primary-light rounded-full flex items-center justify-center mb-2">
+                        <i class="fas fa-ticket-alt text-primary text-xl"></i>
+                    </div>
+                    <span class="text-xs">优惠券</span>
+                </a>
+                <a href="#" class="flex flex-col items-center">
+                    <div class="w-12 h-12 bg-primary-light rounded-full flex items-center justify-center mb-2">
+                        <i class="fas fa-heart text-primary text-xl"></i>
+                    </div>
+                    <span class="text-xs">我的收藏</span>
+                </a>
+                <a href="#" class="flex flex-col items-center">
+                    <div class="w-12 h-12 bg-primary-light rounded-full flex items-center justify-center mb-2">
+                        <i class="fas fa-history text-primary text-xl"></i>
+                    </div>
+                    <span class="text-xs">浏览历史</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 会员权益 -->
+        <section class="bg-white mt-2 p-4">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-medium">会员权益</h3>
+                <a href="#" class="text-sm text-gray-500">查看更多 <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 rounded-lg p-3">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center">
+                        <i class="fas fa-crown text-yellow-500 mr-2"></i>
+                        <span class="font-medium">黄金会员专享</span>
+                    </div>
+                    <span class="text-sm text-gray-600">再消费¥142升级钻石会员</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-white rounded p-2">
+                        <p class="text-xs text-gray-600">专享价</p>
+                        <p class="text-sm font-medium">9.5折</p>
+                    </div>
+                    <div class="bg-white rounded p-2">
+                        <p class="text-xs text-gray-600">积分倍率</p>
+                        <p class="text-sm font-medium">1.5倍</p>
+                    </div>
+                    <div class="bg-white rounded p-2">
+                        <p class="text-xs text-gray-600">免运费</p>
+                        <p class="text-sm font-medium">满39元</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 推荐商品 -->
+        <section class="bg-white mt-2 p-4">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-medium">为你推荐</h3>
+                <a href="#" class="text-sm text-gray-500">换一批 <i class="fas fa-sync-alt"></i></a>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1600704754132-d47e27b4b9f2?w=150&h=150&fit=crop" alt="新鲜芒果" class="w-full h-28 object-cover">
+                    <div class="p-2">
+                        <p class="text-xs truncate">海南贵妃芒</p>
+                        <div class="flex items-center justify-between mt-1">
+                            <p class="text-primary font-bold text-sm">¥25.9</p>
+                            <span class="text-xs text-gray-500">已售234</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1581375321224-79da6fd32f6e?w=150&h=150&fit=crop" alt="新鲜猕猴桃" class="w-full h-28 object-cover">
+                    <div class="p-2">
+                        <p class="text-xs truncate">陕西猕猴桃</p>
+                        <div class="flex items-center justify-between mt-1">
+                            <p class="text-primary font-bold text-sm">¥19.9</p>
+                            <span class="text-xs text-gray-500">已售156</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=150&h=150&fit=crop" alt="新鲜蓝莓" class="w-full h-28 object-cover">
+                    <div class="p-2">
+                        <p class="text-xs truncate">进口蓝莓</p>
+                        <div class="flex items-center justify-between mt-1">
+                            <p class="text-primary font-bold text-sm">¥35.8</p>
+                            <span class="text-xs text-gray-500">已售89</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1514756331096-242fdeb70d4a?w=150&h=150&fit=crop" alt="新鲜樱桃" class="w-full h-28 object-cover">
+                    <div class="p-2">
+                        <p class="text-xs truncate">大连樱桃</p>
+                        <div class="flex items-center justify-between mt-1">
+                            <p class="text-primary font-bold text-sm">¥58.9</p>
+                            <span class="text-xs text-gray-500">已售67</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 其他服务 -->
+        <section class="bg-white mt-2 p-4">
+            <div class="space-y-3">
+                <a href="#" class="flex items-center justify-between py-2">
+                    <div class="flex items-center">
+                        <i class="fas fa-headset text-gray-600 mr-3 w-5"></i>
+                        <span>在线客服</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                </a>
+                <a href="#" class="flex items-center justify-between py-2">
+                    <div class="flex items-center">
+                        <i class="fas fa-question-circle text-gray-600 mr-3 w-5"></i>
+                        <span>帮助中心</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                </a>
+                <a href="#" class="flex items-center justify-between py-2">
+                    <div class="flex items-center">
+                        <i class="fas fa-shield-alt text-gray-600 mr-3 w-5"></i>
+                        <span>账号与安全</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                </a>
+                <a href="#" class="flex items-center justify-between py-2">
+                    <div class="flex items-center">
+                        <i class="fas fa-bell text-gray-600 mr-3 w-5"></i>
+                        <span>消息通知</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="bg-red-500 text-white text-xs rounded-full px-1.5 mr-2">3</span>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center justify-between py-2">
+                    <div class="flex items-center">
+                        <i class="fas fa-info-circle text-gray-600 mr-3 w-5"></i>
+                        <span>关于我们</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200">
+        <div class="grid grid-cols-4 h-16">
+            <a href="#" class="flex flex-col items-center justify-center text-gray-500 bottom-nav-item" data-page="home">
+                <i class="fas fa-home text-xl mb-1"></i>
+                <span class="text-xs">首页</span>
+            </a>
+            <a href="#" class="flex flex-col items-center justify-center text-gray-500 bottom-nav-item" data-page="category">
+                <i class="fas fa-th-large text-xl mb-1"></i>
+                <span class="text-xs">分类</span>
+            </a>
+            <a href="#" class="flex flex-col items-center justify-center text-gray-500 relative bottom-nav-item" data-page="cart">
+                <i class="fas fa-shopping-cart text-xl mb-1"></i>
+                <span class="text-xs">购物车</span>
+                <span class="absolute top-1 right-4 bg-primary text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">5</span>
+            </a>
+            <a href="#" class="flex flex-col items-center justify-center text-primary bottom-nav-item" data-page="me">
+                <i class="fas fa-user text-xl mb-1"></i>
+                <span class="text-xs">我的</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 页面加载完成后的初始化操作
+            console.log('个人中心页面加载完成');
+        });
+    </script>
+    <script src="js/me.js"></script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
